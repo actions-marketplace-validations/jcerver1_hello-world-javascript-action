@@ -1,0 +1,28 @@
+name: Hello World
+description: Greet someone and record the time
+
+# los inputs son los Parámetros que el job de un workflow le enviará a esta 
+# custom action mediante la propiedad "with" al momento de invocarla 
+# como un step de dicho job.
+inputs:
+  who-to-greet: # id of input
+    description: Who to greet
+    required: true
+    default: World
+
+# los outputs son Valores que la custom action devuelve al 
+# terminar para que otros steps del mismo job donde fue 
+# invocada los lean con ${{ steps.<step-id>.outputs.<nombre> }}.
+outputs:
+  time: # id of output
+    description: The time we greeted you
+# indicamos la version de nodeJS a utilizar 
+runs:
+  using: node24
+  # este file es el que se ejecuta como tal cuando el runner llegue
+  # a el step donde esta siendo invocada esta action, el runner
+  # utiliza su runtime nodeJS para la ejecución.
+  # Al correr el step, GitHub Actions lee tu action.yml, 
+  # busca la ruta configurada en runs.main (main: dist/index.js) 
+  # y lanza internamente el equivalente a: node dist/index.js
+  main: dist/index.js
