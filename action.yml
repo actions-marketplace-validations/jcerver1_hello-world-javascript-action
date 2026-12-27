@@ -1,4 +1,4 @@
-name: Hello World
+name: Hello World from JS action
 description: Greet someone and record the time
 
 # los inputs son los Parámetros que el job de un workflow le enviará a esta 
