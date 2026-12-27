@@ -26,3 +26,7 @@ runs:
   # busca la ruta configurada en runs.main (main: dist/index.js) 
   # y lanza internamente el equivalente a: node dist/index.js
   main: dist/index.js
+
+branding:
+  icon: 'award'
+  color: 'green'
